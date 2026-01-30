@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>AulaLink | Plataforma Educativa</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #4f46e5;
+  --secondary: #6366f1;
+  --accent: #10b981;
+  --bg-light: #f8fafc;
+  --bg-dark: #111827;
+  --card-light: rgba(255, 255, 255, 0.8);
+  --card-dark: rgba(31, 41, 55, 0.85);
+  --text-light: #1f2937;
+  --text-dark: #f3f4f6;
+  --shadow-light: rgba(0,0,0,0.08);
+  --shadow-dark: rgba(0,0,0,0.5);
+  --blur: 12px;
+}
+
+/* ===== RESET ===== */
+* { box-sizing: border-box; }
+body { 
+  margin: 0; font-family: 'Inter', sans-serif; 
+  background: linear-gradient(135deg, #eef2ff, #f3f4f6); 
+  color: var(--text-light); 
+  transition: all 0.4s ease; 
+}
+body.dark { 
+  background: linear-gradient(135deg, #111827, #1e293b); 
+  color: var(--text-dark); 
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.container {
+  max-width: 1100px; margin: 40px auto; padding: 30px; border-radius: 24px;
+  background: var(--card-light); backdrop-filter: blur(var(--blur));
+  box-shadow: 0 20px 40px var(--shadow-light); transition: all 0.4s ease;
+}
+body.dark .container { background: var(--card-dark); box-shadow: 0 20px 40px var(--shadow-dark); }
+
+/* ===== TITULOS ===== */
+h2,h3,h4 { margin-top: 0; font-weight: 700; letter-spacing: 0.5px; }
+
+/* ===== BOTONES ===== */
+button {
+  padding: 10px 22px; border: none; border-radius: 14px;
+  font-weight: 600; cursor: pointer; transition: all 0.25s ease-in-out;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08); background: var(--primary); color: #fff;
+}
+button:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 10px 24px rgba(0,0,0,0.12); background: var(--secondary); }
+.btn-nav { background: rgba(255,255,255,0.7); color: var(--primary); margin-right: 8px; backdrop-filter: blur(var(--blur)); }
+body.dark .btn-nav { background: rgba(31,41,55,0.7); color: var(--text-dark); }
+
+/* ===== INPUTS ===== */
+textarea, select, input {
+  width: 100%; padding: 14px; margin: 8px 0; border-radius: 14px;
+  border: 1px solid #d1d5db; transition: all 0.3s; font-size: 14px;
+  background: rgba(255,255,255,0.7); backdrop-filter: blur(var(--blur)); color: var(--text-light);
+}
+body.dark textarea, body.dark select, body.dark input { 
+  background: rgba(31,41,55,0.7); 
+  border: 1px solid #4b5563; 
+  color: var(--text-dark);
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card-light); border-radius: 22px; padding: 24px; margin: 20px 0;
+  box-shadow: 0 8px 24px var(--shadow-light); backdrop-filter: blur(var(--blur)); transition: all 0.3s ease;
+}
+.card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.15); }
+body.dark .card { background: var(--card-dark); box-shadow: 0 8px 24px var(--shadow-dark); color: var(--text-dark); }
+
+/* ===== POSTS ===== */
+.post { border-left: 6px solid var(--primary); padding-left: 14px; border-radius: 10px; margin-bottom: 16px; }
+.tipo-Resumen { border-left-color: #2563eb; }
+.tipo-Pregunta { border-left-color: #f59e0b; }
+.tipo-Información { border-left-color: #10b981; }
+
+/* ===== MATERIAS ===== */
+.materia-Matemáticas { background: rgba(238, 242, 255, 0.6); }
+.materia-Historia { background: rgba(255, 247, 237, 0.6); }
+.materia-Física { background: rgba(236, 253, 245, 0.6); }
+.materia-Química { background: rgba(237, 233, 254, 0.6); }
+.materia-Biología { background: rgba(220, 252, 231, 0.6); }
+.materia-Geografía { background: rgba(254, 243, 199, 0.6); }
+.materia-Lengua { background: rgba(254, 226, 226, 0.6); }
+.materia-Inglés { background: rgba(207, 250, 254, 0.6); }
+.materia-Administración { background: rgba(245, 208, 254, 0.6); }
+body.dark .materia-Matemáticas { background: rgba(30,64,175,0.7); }
+body.dark .materia-Historia { background: rgba(120,53,15,0.7); }
+body.dark .materia-Física { background: rgba(6,95,70,0.7); }
+body.dark .materia-Química { background: rgba(91,33,182,0.7); }
+body.dark .materia-Biología { background: rgba(22,101,52,0.7); }
+body.dark .materia-Geografía { background: rgba(180,83,9,0.7); }
+body.dark .materia-Lengua { background: rgba(185,28,28,0.7); }
+body.dark .materia-Inglés { background: rgba(14,116,144,0.7); }
+body.dark .materia-Administración { background: rgba(147,51,234,0.7); }
+
+/* ===== LINKS USUARIO ===== */
+.userLink { color: var(--primary); font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
+.userLink:hover { color: var(--secondary); }
+body.dark .post .userLink { color: #ffffff; }
+
+/* ===== AVATAR ===== */
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; flex-shrink: 0; transition: transform 0.2s ease; }
+.avatar:hover { transform: scale(1.1); }
+#nombre, #rol { transition: color 0.3s ease; }
+body.dark #nombre, body.dark #rol { color: #ffffff; }
+
+/* ===== STATS ===== */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-top: 20px; }
+.stat { background: rgba(238,242,255,0.7); border-radius: 18px; padding: 16px; text-align: center; font-weight: 600; box-shadow: 0 6px 20px rgba(0,0,0,0.08); backdrop-filter: blur(var(--blur)); transition: all 0.3s ease; }
+.stat:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
+body.dark .stat { background: rgba(31,41,55,0.7); color: var(--text-dark); }
+
+/* ===== ACERCA DE PRO ===== */
+.about-hero {
+  text-align: center; padding: 50px 20px; border-radius: 24px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1); color: #fff;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.2); margin-bottom: 30px;
+  position: relative; overflow: hidden;
+}
+.about-hero::before {
+  content:''; position:absolute; top:-50%; left:-50%;
+  width:200%; height:200%; background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+  animation: rotate 15s linear infinite;
+}
+@keyframes rotate {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);}}
+.about-hero h2 { font-size: 38px; margin-bottom: 12px; }
+.about-hero p { font-size: 18px; line-height: 1.6; margin-bottom: 0; }
+
+.about-cards {
+  display:grid; grid-template-columns: repeat(auto-fit,minmax(250px,1fr)); gap: 20px;
+}
+.about-card {
+  background: rgba(255,255,255,0.85); backdrop-filter: blur(14px); padding: 28px;
+  border-radius: 22px; text-align: center; box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+  transition: all 0.35s ease;
+}
+.about-card:hover {
+  transform: translateY(-10px) rotateX(3deg) rotateY(3deg) scale(1.03);
+  box-shadow: 0 15px 45px rgba(0,0,0,0.25);
+}
+body.dark .about-card { background: rgba(31,41,55,0.85); color: #f3f4f6; }
+
+/* PARTICULAS */
+#particles-canvas { position:absolute; width:100%; height:100%; top:0; left:0; pointer-events:none; z-index:0; }
+.about-hero * { position: relative; z-index: 1; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h2>📚 AulaLink</h2>
+
+<button class="btn-nav" id="homeBtn">Inicio</button>
+<button class="btn-nav" id="perfilBtn">Mi perfil</button>
+<button class="btn-nav" id="aboutBtn">Acerca de</button>
+<button class="btn-nav" id="darkModeBtn">🌙 Modo Oscuro</button>
+<button class="btn-nav" id="logoutBtn">Cerrar Sesión</button>
+
+
+<!-- HOME -->
+<div id="home">
+<div class="card">
+<select id="materia">
+  <option>Matemáticas</option>
+  <option>Historia</option>
+  <option>Física</option>
+  <option>Química</option>
+  <option>Biología</option>
+  <option>Geografía</option>
+  <option>Lengua</option>
+  <option>Inglés</option>
+  <option>Administración</option>
+</select>
+<select id="tipo">
+  <option>Resumen</option>
+  <option>Pregunta</option>
+  <option>Información</option>
+</select>
+<textarea id="contenido" placeholder="Comparte contenido académico..."></textarea>
+<button id="publicar">Publicar</button>
+<h4>Filtrar posts:</h4>
+<select id="filtroMateria">
+  <option value="">Todas las materias</option>
+  <option>Matemáticas</option>
+  <option>Historia</option>
+  <option>Física</option>
+  <option>Química</option>
+  <option>Biología</option>
+  <option>Geografía</option>
+  <option>Lengua</option>
+  <option>Inglés</option>
+  <option>Administración</option>
+</select>
+<select id="filtroTipo">
+  <option value="">Todos los tipos</option>
+  <option>Resumen</option>
+  <option>Pregunta</option>
+  <option>Información</option>
+</select>
+</div>
+<div id="posts"></div>
+</div>
+
+<!-- PERFIL -->
+<div id="perfil" style="display:none">
+<div class="card" style="display:flex;gap:15px;align-items:center">
+  <div class="avatar" id="avatar"></div>
+  <div>
+    <h3 id="nombre"></h3>
+    <small id="rol"></small>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat" id="totalPosts">0<br>Total</div>
+  <div class="stat" id="matCount">0<br>Matemáticas</div>
+  <div class="stat" id="hisCount">0<br>Historia</div>
+  <div class="stat" id="fisCount">0<br>Física</div>
+  <div class="stat" id="quiCount">0<br>Química</div>
+  <div class="stat" id="bioCount">0<br>Biología</div>
+  <div class="stat" id="geoCount">0<br>Geografía</div>
+  <div class="stat" id="lenCount">0<br>Lengua</div>
+  <div class="stat" id="ingCount">0<br>Inglés</div>
+  <div class="stat" id="admCount">0<br>Administración</div>
+</div>
+<div id="perfilPosts"></div>
+</div>
+
+<!-- ACERCA DE -->
+<div id="about" style="display:none">
+  <div class="about-hero">
+    <canvas id="particles-canvas"></canvas>
+    <h2>🚀 Bienvenido a AulaLink</h2>
+    <p>AulaLink es tu espacio digital educativo para aprender y compartir conocimiento de forma colaborativa.</p>
+  </div>
+  <div class="about-cards">
+    <div class="about-card">
+      <h3>💡 Misión</h3>
+      <p>Facilitar el aprendizaje conectando alumnos y maestros mediante herramientas digitales accesibles y colaborativas, fomentando la creatividad y el pensamiento crítico.</p>
+    </div>
+    <div class="about-card">
+      <h3>🌟 Visión</h3>
+      <p>Convertirnos en una solución educativa líder a nivel nacional e internacional, transformando cómo alumnos y maestros interactúan y aprenden.</p>
+    </div>
+    <div class="about-card">
+      <h3>🤝 Valores</h3>
+      <p>Innovación, Colaboración, Inclusión, Respeto, Calidad y Ética aplicados en todas nuestras interacciones y contenidos.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script type="module">
+// ===== FIREBASE Y POSTS =====
+import { db } from "./firebase.js";
+import { collection, addDoc, onSnapshot, serverTimestamp, query, orderBy, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+const usuario = JSON.parse(sessionStorage.getItem("usuario"));
+if(!usuario){ alert("Sesión no válida"); window.location.href="index.html"; }
+
+const $ = id => document.getElementById(id);
+const vistas = {home:$("home"), perfil:$("perfil"), about:$("about")};
+let perfilActual = usuario;
+
+$("avatar").textContent = usuario.nombre[0];
+$("nombre").textContent = usuario.nombre;
+$("rol").textContent = usuario.rol;
+
+$("homeBtn").onclick = ()=>mostrar("home");
+$("perfilBtn").onclick = ()=>{ perfilActual = usuario; cargarPerfil(); mostrar("perfil"); };
+$("aboutBtn").onclick = ()=>mostrar("about");
+$("darkModeBtn").onclick = ()=>document.body.classList.toggle("dark");
+$("logoutBtn").onclick = ()=>{
+  sessionStorage.removeItem("usuario");
+  window.location.href="index.html";
+};
+
+
+function mostrar(v){ Object.values(vistas).forEach(x=>x.style.display="none"); vistas[v].style.display="block"; }
+
+$("publicar").onclick = async ()=>{
+  const contenido = $("contenido").value.trim();
+  if(!contenido) return alert("Escribe algo primero.");
+  await addDoc(collection(db,"posts"),{
+    materia:$("materia").value,
+    tipo:$("tipo").value,
+    contenido,
+    userId:usuario.id,
+    nombre:usuario.nombre,
+    rol:usuario.rol,
+    pinned:false,
+    fecha:serverTimestamp()
+  });
+  $("contenido").value="";
+};
+
+let allPosts = [];
+onSnapshot(query(collection(db,"posts"),orderBy("fecha","desc")),s=>{
+  allPosts = s.docs.map(d=>({id:d.id,...d.data()}));
+  render(allPosts);
+  cargarPerfil();
+});
+
+$("filtroMateria").onchange = $("filtroTipo").onchange = ()=>render(allPosts);
+
+function crearPost(p){
+  const d = document.createElement("div");
+  d.className=`card post tipo-${p.tipo} materia-${p.materia} ${p.pinned?"pinned":""}`;
+  d.innerHTML=`
+    <b>${p.materia}</b> | ${p.tipo}<br>
+    <span class="contenidoPost">${p.contenido}</span><br>
+    <small>${p.fecha?p.fecha.toDate().toLocaleString():""}</small><br>
+    <span class="userLink">${p.nombre}</span>
+    ${p.userId===usuario.id?`
+      <div style="margin-top:6px">
+        ${usuario.rol==="Profesor"?'<button class="pinPost">'+(p.pinned?"Desfijar":"Fijar")+'</button>':""}
+        <button class="editPost">Editar</button>
+        <button class="delPost">Borrar</button>
+      </div>`:""}`;
+
+  d.querySelector(".userLink").addEventListener("click", ()=>{
+    perfilActual = {id: p.userId, nombre: p.nombre, rol: p.rol || "Alumno"};
+    cargarPerfil();
+    mostrar("perfil");
+  });
+  d.querySelector(".editPost")?.addEventListener("click",async()=>{
+    const nuevo = prompt("Editar post:",p.contenido);
+    if(!nuevo) return;
+    await updateDoc(doc(db,"posts",p.id),{contenido:nuevo});
+  });
+  d.querySelector(".delPost")?.addEventListener("click",async()=>{
+    if(!confirm("¿Borrar este post?")) return;
+    await deleteDoc(doc(db,"posts",p.id));
+  });
+  d.querySelector(".pinPost")?.addEventListener("click",async()=>{
+    await updateDoc(doc(db,"posts",p.id), {pinned: !p.pinned});
+  });
+  return d;
+}
+
+function cargarPerfil(){
+  $("avatar").textContent = perfilActual.nombre[0];
+  $("nombre").textContent = perfilActual.nombre;
+  $("rol").textContent = perfilActual.rol;
+  const postsUsuario = allPosts.filter(p=>p.userId===perfilActual.id); 
+  $("perfilPosts").innerHTML="";
+  postsUsuario.forEach(p=>$("perfilPosts").appendChild(crearPost(p)));
+  const materias = ["Matemáticas","Historia","Física","Química","Biología","Geografía","Lengua","Inglés","Administración"];
+  $("totalPosts").innerHTML = `${postsUsuario.length}<br>Total`;
+  materias.forEach(m=>{
+    const idMap = {"Matemáticas":"matCount","Historia":"hisCount","Física":"fisCount","Química":"quiCount","Biología":"bioCount","Geografía":"geoCount","Lengua":"lenCount","Inglés":"ingCount","Administración":"admCount"};
+    $(idMap[m]).innerHTML = `${postsUsuario.filter(p=>p.materia===m).length}<br>${m}`;
+  });
+}
+
+function render(arr){
+  const mat = $("filtroMateria").value;
+  const tipo = $("filtroTipo").value;
+  $("posts").innerHTML="";
+  arr.filter(p=> (mat? p.materia===mat:true) && (tipo? p.tipo===tipo:true))
+     .sort((a,b)=> (b.pinned?1:0) - (a.pinned?1:0) || (b.fecha?.toDate() - a.fecha?.toDate()))
+     .forEach(p=> $("posts").appendChild(crearPost(p)));
+}
+
+/* ===== PARTICULAS HERO ===== */
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let w = canvas.width = canvas.offsetWidth;
+let h = canvas.height = canvas.offsetHeight;
+window.addEventListener('resize',()=>{ w=canvas.width=canvas.offsetWidth; h=canvas.height=canvas.offsetHeight; });
+
+let particles = [];
+for(let i=0;i<80;i++){
+  particles.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*3+1, dx: (Math.random()-0.5)*0.6, dy: (Math.random()-0.5)*0.6 });
+}
+function animateParticles(){
+  ctx.clearRect(0,0,w,h);
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(255,255,255,0.35)';
+    ctx.fill();
+    p.x+=p.dx; p.y+=p.dy;
+    if(p.x> w) p.x=0; if(p.x<0) p.x=w;
+    if(p.y> h) p.y=0; if(p.y<0) p.y=h;
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+</script>
+</body>
+</html>

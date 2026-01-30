@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AulaLink | Login / Registro</title>
+  <style>
+    body {
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    h2 { margin-bottom: 25px; color:#333; }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    input:focus, select:focus { border-color: #2575fc; box-shadow:0 0 5px rgba(37,117,252,0.5); }
+    button {
+      border:none;
+      background: #2575fc;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+    button:hover { background:#6a11cb; transform: scale(1.05); }
+    .tabs { display:flex; justify-content:center; margin-bottom:20px; }
+    .tab { flex:1; cursor:pointer; padding:10px; font-weight:bold; border-bottom:3px solid transparent; transition: all 0.3s; }
+    .tab.active { border-color: #2575fc; color: #2575fc; }
+    .form-section { display:none; text-align:left; }
+    .form-section.active { display:block; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h2>AulaLink</h2>
+  <div class="tabs">
+    <div class="tab active" id="loginTab">Iniciar Sesión</div>
+    <div class="tab" id="registerTab">Registrarse</div>
+  </div>
+
+  <!-- Login -->
+  <div class="form-section active" id="loginForm">
+    <input type="email" id="loginCorreo" placeholder="Correo">
+    <input type="password" id="loginPassword" placeholder="Contraseña">
+    <button id="loginBtn">Iniciar Sesión</button>
+  </div>
+
+  <!-- Registro -->
+  <div class="form-section" id="registerForm">
+    <input type="text" id="nombre" placeholder="Nombre">
+    <input type="email" id="correo" placeholder="Correo">
+    <input type="password" id="password" placeholder="Contraseña">
+    <select id="tipo">
+      <option value="Alumno">Alumno</option>
+      <option value="Profesor">Profesor</option>
+    </select>
+    <button id="registrar">Registrarse</button>
+  </div>
+</div>
+
+<script type="module">
+import { auth, db } from "./firebase.js";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 
+  "https://www.gstatic.com/firebasejs/12.8.0/firebase-auth.js";
+import { doc, setDoc, getDoc } from 
+  "https://www.gstatic.com/firebasejs/12.8.0/firebase-firestore.js";
+
+// --- Tabs ---
+const loginTab = document.getElementById("loginTab");
+const registerTab = document.getElementById("registerTab");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+
+loginTab.addEventListener("click", () => {
+  loginTab.classList.add("active");
+  registerTab.classList.remove("active");
+  loginForm.classList.add("active");
+  registerForm.classList.remove("active");
+});
+registerTab.addEventListener("click", () => {
+  registerTab.classList.add("active");
+  loginTab.classList.remove("active");
+  registerForm.classList.add("active");
+  loginForm.classList.remove("active");
+});
+
+// --- Login ---
+document.getElementById("loginBtn").onclick = async () => {
+  const correo = document.getElementById("loginCorreo").value;
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    const cred = await signInWithEmailAndPassword(auth, correo, password);
+    // Obtener los datos del usuario desde Firestore
+    const userDoc = await getDoc(doc(db, "users", cred.user.uid));
+    if (!userDoc.exists()) return alert("Error: No se encontró la información del usuario.");
+
+    const usuario = userDoc.data();
+    // Guardamos en sessionStorage para usar en home
+    sessionStorage.setItem("usuario", JSON.stringify({ id: cred.user.uid, ...usuario }));
+    window.location.href = "home.html";
+  } catch(e) { 
+    alert(e.message); 
+  }
+};
+
+// --- Registro ---
+document.getElementById("registrar").onclick = async () => {
+  const nombre = document.getElementById("nombre").value;
+  const correo = document.getElementById("correo").value;
+  const password = document.getElementById("password").value;
+  const tipo = document.getElementById("tipo").value;
+
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, correo, password);
+    // Crear documento en Firestore
+    await setDoc(doc(db, "users", cred.user.uid), { nombre, rol: tipo });
+    sessionStorage.setItem("usuario", JSON.stringify({ id: cred.user.uid, nombre, rol: tipo }));
+    alert("Registro exitoso");
+    window.location.href = "home.html";
+  } catch(e) { 
+    alert(e.message); 
+  }
+};
+</script>
+</body>
+</html>
